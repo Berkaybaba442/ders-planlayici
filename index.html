@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ders Planlayıcı</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.0/papaparse.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <aside>
+    <div class="panel-header">
+      <h2>📅 Ders Planlayıcı</h2>
+      <div class="upload-grid">
+        <label class="upload-btn">📂 Bölüm-1 CSV Yükle <input type="file" id="csvA" accept=".csv" /></label>
+        <label class="upload-btn">📂 Bölüm-2 CSV Yükle <input type="file" id="csvB" accept=".csv" /></label>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <input id="searchInput" class="search" placeholder="Ders kodu / ders adı / hoca ara..." />
+        <button class="btn" id="clearSearch" title="Temizle">✕</button>
+      </div>
+
+      <div class="search-wrap">
+        <button class="btn btn-primary" id="exportBtn" disabled>📤 Excel Takvim Export</button>
+        <select id="stepSelect" class="btn" title="Excel zaman çözünürlüğü">
+          <option value="10" selected>10 dk</option>
+          <option value="5">5 dk</option>
+          <option value="15">15 dk</option>
+        </select>
+      </div>
+
+      <label class="row"><input type="checkbox" id="weekendToggle" /> Hafta Sonunu Göster (UZEM)</label>
+      <label class="row"><input type="checkbox" id="hideEmptyToggle" checked /> Programı olmayan şubeleri gizle</label>
+
+      <div class="status" id="statusText"></div>
+    </div>
+
+    <div id="course-list">
+      <div style="padding:20px;text-align:center;color:#999;font-size:0.9rem;">
+        Dersleri görmek için<br/>en az 1 dosya yükleyin.
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="cal-headbar" id="headbar"></div>
+    <div class="cal-body-wrap">
+      <div class="cal-body" id="calBody"></div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
