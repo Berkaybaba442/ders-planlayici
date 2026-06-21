@@ -1,0 +1,10 @@
+#Yapılacaklar
+-Kredi/AKTS Takibi
+-Otomatik Ders Çakışma Çözücü
+-En Optimal Ders Programı
+-localStorage ile Veri Kalıcılığı
+-Manuel Etkinlik Ekleme
+-Karanlık Tema
+-CSV Dosyası için Sürükle/Bırak
+-PDF Görüntüleme
+
